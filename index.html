@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SADAK SASU</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f1117;color:#e8e8e8;min-height:100vh}
+.topbar{background:#1a1d27;border-bottom:1px solid #2a2d3a;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.logo{font-size:15px;font-weight:600}
+.logo span{color:#4f9cf9}
+.topright{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ebtn{font-size:12px;font-family:inherit;padding:5px 12px;cursor:pointer;border-radius:7px;border:1px solid #2a2d3a;background:#1e2130;color:#888}
+.ebtn:hover{color:#e8e8e8}
+.ebtn.imp{border-color:#4f9cf9;color:#4f9cf9}
+.sind{font-size:11px;color:#4caf7d;display:none}
+.lsave{font-size:11px;color:#444}
+.nav{background:#1a1d27;border-bottom:1px solid #2a2d3a;padding:0 20px;display:flex;gap:2px;flex-wrap:wrap}
+.nb{padding:11px 14px;font-size:13px;border:none;background:none;cursor:pointer;color:#666;border-bottom:2px solid transparent;font-family:inherit}
+.nb:hover{color:#ccc}
+.nb.on{color:#e8e8e8;border-bottom-color:#4f9cf9;font-weight:500}
+.page{padding:20px;max-width:1100px;margin:0 auto;display:none}
+.page.on{display:block}
+.st{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:#444;margin-bottom:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.m{background:#1a1d27;border:1px solid #2a2d3a;border-radius:10px;padding:14px}
+.ml{font-size:12px;color:#666;margin-bottom:4px}
+.mv{font-size:20px;font-weight:600}
+.ms{font-size:11px;color:#444;margin-top:2px}
+.card{background:#1a1d27;border:1px solid #2a2d3a;border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.vr6{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 90px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #1e2130;font-size:13px}
+.vr6:last-child{border-bottom:none}
+.hdr{font-size:11px;font-weight:600;color:#333;text-transform:uppercase;letter-spacing:.06em}
+.bx{display:inline-block;padding:2px 8px;border-radius:5px;font-size:11px;font-weight:600}
+.bok{background:#1a3a2a;color:#4caf7d}
+.bwn{background:#3a2a10;color:#f0a030}
+.bin{background:#1a2a3a;color:#4f9cf9}
+.bdn{background:#3a1a1a;color:#f06060}
+.ir{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ir label{font-size:13px;color:#888;min-width:190px}
+.inp{font-size:13px;font-family:inherit;background:#0f1117;color:#e8e8e8;border:1px solid #2a2d3a;border-radius:7px;padding:6px 10px}
+.inp-sm{width:100px}
+.ir input[type=range]{flex:1;accent-color:#4f9cf9}
+.ir .vl{font-size:13px;font-weight:600;min-width:44px}
+.sbar{height:8px;background:#0f1117;border-radius:4px;overflow:hidden;margin-top:5px}
+.sfill{height:100%;border-radius:4px;transition:width .3s}
+.ab{background:none;border:1px dashed #2a2d3a;border-radius:8px;padding:8px;font-size:12px;color:#444;cursor:pointer;width:100%;margin-top:8px;font-family:inherit}
+.ab:hover{border-color:#4f9cf9;color:#4f9cf9}
+.dl{background:none;border:1px solid #2a2d3a;border-radius:5px;cursor:pointer;color:#f06060;font-size:12px;padding:3px 8px;font-family:inherit}
+.dl:hover{background:#3a1a1a}
+.crow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #1e2130;font-size:13px}
+.crow:last-child{border-bottom:none}
+.tg4{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #1e2130;font-size:13px}
+.tg4:last-child{border-bottom:none}
+.or3{display:grid;grid-template-columns:2fr 1fr 80px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #1e2130;font-size:13px}
+.or3:last-child{border-bottom:none}
+.erow{display:grid;grid-template-columns:1.5fr 1fr 1fr 80px 70px 44px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #1e2130;font-size:13px}
+.erow:last-child{border-bottom:none}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin-bottom:8px}
+.chkrow{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#0f1117;border-radius:8px;margin-bottom:10px;font-size:13px;color:#888;border:1px solid #1e2130}
+.trow{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0f1117;border-radius:8px;margin-bottom:14px;font-size:13px;color:#888;border:1px solid #1e2130}
+.fbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.vcard{border:1px solid #2a2d3a;border-radius:12px;margin-bottom:10px;overflow:hidden}
+.vch{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;background:#0f1117;cursor:pointer;font-size:13px;font-weight:500;user-select:none}
+.vcb{padding:0 16px;max-height:0;overflow:hidden;transition:max-height .3s}
+.vcb.open{max-height:600px;padding:10px 16px}
+.dblock{background:#0f1117;border:1px solid #1e2130;border-radius:8px;padding:12px;margin-top:8px;font-size:12px;line-height:1.8;color:#666}
+.c5{display:grid;grid-template-columns:2fr 1.5fr 1fr 1fr 1fr;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #1e2130;font-size:13px}
+.c5:last-child{border-bottom:none}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid #2a2d3a;border-top-color:#4f9cf9;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.grn{color:#4caf7d}
+.red{color:#f06060}
+.btn{font-size:13px;font-family:inherit;padding:8px 18px;cursor:pointer;border-radius:7px;background:#1e2130;border:1px solid #2a2d3a;color:#e8e8e8}
+.btn:hover{background:#2a2d3a}
+.btn-blue{background:#4f9cf9;border-color:#4f9cf9;color:#fff}
+.btn-blue:hover{background:#3d8ae0}
+.btag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="logo">SADAK <span>SASU</span> — Location véhicules Nancy</div>
+  <div class="topright">
+    <button class="ebtn imp" id="btn-import">↑ Importer</button>
+    <button class="ebtn" id="btn-export">↓ Exporter</button>
+    <span class="sind" id="si">✓ Sauvegardé</span>
+    <span class="lsave" id="ls"></span>
+  </div>
+</div>
+<div class="nav" id="nav"></div>
+<div id="pages"></div>
+<input type="file" id="file-in" accept=".json" style="display:none">
+
+<script>
+var SK = 'sadak-v1';
+var VX = [
+  {id:'v1',m:'Citroën',mo:'C1',im:'AH-335-QR',an:2009,ac:4300,cat:'citadine'},
+  {id:'v2',m:'Renault',mo:'Twingo II',im:'HA-013-EQ',an:2014,ac:4500,cat:'citadine'},
+  {id:'v3',m:'Renault',mo:'Twingo II',im:'—',an:2014,ac:4300,cat:'citadine'},
+  {id:'v4',m:'Renault',mo:'Twingo III',im:'HF-574-KE',an:2017,ac:4500,cat:'citadine'},
+  {id:'v5',m:'Renault',mo:'Clio IV',im:'GS-373-LK',an:2016,ac:5000,cat:'citadine'},
+  {id:'v6',m:'Renault',mo:'Scenic',im:'—',an:2010,ac:3700,cat:'7places'}
+];
+
+var DEF = {
+  tarifs: {v1:{j:50,w:70,s:280},v2:{j:50,w:70,s:280},v3:{j:50,w:70,s:280},v4:{j:50,w:70,s:280},v5:{j:50,w:70,s:280},v6:{j:65,w:90,s:350}},
+  opts: [
+    {id:'o1',lb:'2ème conducteur',p:10,on:true},
+    {id:'o2',lb:'Km supplémentaire (par km)',p:0.25,on:true},
+    {id:'o3',lb:'Livraison / restitution',p:20,on:true},
+    {id:'o4',lb:'Siège bébé / rehausseur',p:5,on:true},
+    {id:'o5',lb:'Plein inclus (rendu plein)',p:10,on:true},
+    {id:'o6',lb:'Tarif dégressif -7j (%)',p:15,on:true}
+  ],
+  cf: [
+    {id:'cf1',lb:'Assurance flotte (tout risque)',an:13000},
+    {id:'cf2',lb:'Expert-comptable',an:1500},
+    {id:'cf3',lb:'Carburant / nettoyage estimé',an:1200}
+  ],
+  cv: [],
+  entretien: [],
+  reservations: [],
+  historique: {v1:{rev:0,chg:0},v2:{rev:0,chg:0},v3:{rev:0,chg:0},v4:{rev:0,chg:0},v5:{rev:0,chg:0},v6:{rev:0,chg:0}},
+  caution: 800,
+  franchise: 0,
+  sd: 8,
+  sw: 4,
+  amort: true
+};
+
+var S = JSON.parse(JSON.stringify(DEF));
+var saveTimer = null;
+
+function fmt(n) {
+  return Number(n).toLocaleString('fr-FR', {style:'currency',currency:'EUR',maximumFractionDigits:0});
+}
+function fmtd(d) {
+  return new Date(d).toLocaleDateString('fr-FR', {day:'2-digit',month:'2-digit',year:'numeric'});
+}
+function daysSince(d) {
+  if (!d) return 9999;
+  return Math.floor((Date.now() - new Date(d).getTime()) / 86400000);
+}
+function ageBadge(days) {
+  if (days < 90) return '<span class="btag" style="background:#1a3a2a;color:#4caf7d">Récent</span>';
+  if (days < 365) return '<span class="btag" style="background:#3a2a10;color:#f0a030">' + Math.floor(days/30) + 'm</span>';
+  return '<span class="btag" style="background:#3a1a1a;color:#f06060">' + Math.floor(days/365) + 'an' + (days > 730 ? 's' : '') + '</span>';
+}
+
+function loadState() {
+  try {
+    var raw = localStorage.getItem(SK);
+    if (raw) {
+      var d = JSON.parse(raw);
+      S = Object.assign({}, DEF, d);
+      VX.forEach(function(v) { if (!S.tarifs[v.id]) S.tarifs[v.id] = DEF.tarifs[v.id]; });
+      if (!S.opts) S.opts = DEF.opts;
+      if (!S.cf) S.cf = DEF.cf;
+      if (!S.cv) S.cv = [];
+      if (!S.entretien) S.entretien = [];
+      if (!S.reservations) S.reservations = [];
+      if (!S.historique) S.historique = DEF.historique;
+      VX.forEach(function(v) { if (!S.historique[v.id]) S.historique[v.id] = {rev:0,chg:0}; });
+      if (S.amort === undefined) S.amort = true;
+      if (d._t) {
+        var dt = new Date(d._t);
+        document.getElementById('ls').textContent = 'Sauvegardé le ' + dt.toLocaleDateString('fr-FR') + ' à ' + dt.toLocaleTimeString('fr-FR', {hour:'2-digit',minute:'2-digit'});
+      }
+    }
+  } catch(e) {}
+}
+
+function saveState() {
+  S._t = new Date().toISOString();
+  try {
+    localStorage.setItem(SK, JSON.stringify(S));
+    var el = document.getElementById('si');
+    el.style.display = 'inline';
+    setTimeout(function() { el.style.display = 'none'; }, 2000);
+    document.getElementById('ls').textContent = 'Sauvegardé à ' + new Date().toLocaleTimeString('fr-FR', {hour:'2-digit',minute:'2-digit'});
+  } catch(e) {}
+}
+
+function ds() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveState, 800);
+}
+
+document.getElementById('btn-export').onclick = function() {
+  var data = Object.assign({}, S, {_export: new Date().toISOString()});
+  var blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'sadak-sasu-' + new Date().toISOString().slice(0,10) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+};
+
+document.getElementById('btn-import').onclick = function() {
+  document.getElementById('file-in').click();
+};
+
+document.getElementById('file-in').onchange = function(e) {
+  var file = e.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      var d = JSON.parse(ev.target.result);
+      if (!d.tarifs || !d.cf) throw new Error();
+      if (!confirm('Importer cette sauvegarde ? Données actuelles remplacées.')) return;
+      S = Object.assign({}, DEF, d);
+      VX.forEach(function(v) { if (!S.tarifs[v.id]) S.tarifs[v.id] = DEF.tarifs[v.id]; });
+      if (!S.opts) S.opts = DEF.opts;
+      if (!S.cf) S.cf = DEF.cf;
+      if (!S.cv) S.cv = [];
+      if (!S.entretien) S.entretien = [];
+      if (S.amort === undefined) S.amort = true;
+      saveState();
+      showTab('db');
+    } catch(err) { alert('Fichier invalide.'); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+};
+
+var TABS = [['db','📊 Dashboard'],['resa','📋 Locations réelles'],['histo','📂 Historique'],['parc','🚗 Parc'],['tarifs','🏷️ Tarifs'],['chg','🧾 Charges'],['entretien','🔧 Entretien'],['conc','🔍 Concurrents']];
+
+function initNav() {
+  var nav = document.getElementById('nav');
+  var pages = document.getElementById('pages');
+  nav.innerHTML = '';
+  pages.innerHTML = '';
+  TABS.forEach(function(item) {
+    var t = item[0], lb = item[1];
+    var btn = document.createElement('button');
+    btn.className = 'nb';
+    btn.id = 'nb-' + t;
+    btn.textContent = lb;
+    btn.onclick = function() { showTab(t); };
+    nav.appendChild(btn);
+    var pg = document.createElement('div');
+    pg.className = 'page';
+    pg.id = 'pg-' + t;
+    pages.appendChild(pg);
+  });
+}
+
+function showTab(t) {
+  TABS.forEach(function(item) {
+    var x = item[0];
+    var btn = document.getElementById('nb-' + x);
+    var pg = document.getElementById('pg-' + x);
+    if (btn) btn.className = 'nb' + (x === t ? ' on' : '');
+    if (pg) pg.className = 'page' + (x === t ? ' on' : '');
+  });
+  var pg = document.getElementById('pg-' + t);
+  if (!pg) return;
+  pg.innerHTML = '';
+  var renders = {db:renderDB, resa:renderResa, histo:renderHisto, parc:renderParc, tarifs:renderTarifs, chg:renderChg, entretien:renderEntretien, conc:renderConc};
+  if (renders[t]) renders[t](pg);
+}
+
+function totalCF() { return S.cf.reduce(function(s,c) { return s + Number(c.an); }, 0) / 12; }
+function totalCV() { return S.cv.reduce(function(s,c) { return s + Number(c.m); }, 0); }
+function getAmort(v) {
+  if (!S.amort) return 0;
+  var age = 2026 - v.an, dur = age > 12 ? 2 : age > 8 ? 3 : 4;
+  return v.ac / dur / 12;
+}
+function calcCPV() {
+  var fix = totalCF() / VX.length;
+  var r = {};
+  VX.forEach(function(v) {
+    var dir = S.cv.filter(function(c) { return c.vid === v.id && c.t === 'direct'; }).reduce(function(s,c) { return s + Number(c.m); }, 0);
+    var ind = S.cv.filter(function(c) { return c.t === 'indirect'; }).reduce(function(s,c) { return s + Number(c.m); }, 0) / VX.length;
+    r[v.id] = fix + getAmort(v) + dir + ind;
+  });
+  return r;
+}
+function caEstime(vid, d, w) {
+  var t = S.tarifs[vid];
+  return Math.max(0, d - w*2) * t.j + w * t.w;
+}
+
+function el(tag, props, text) {
+  var e = document.createElement(tag);
+  if (props) Object.keys(props).forEach(function(k) { e[k] = props[k]; });
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function renderDB(c) {
+  var d = S.sd || 8, w = S.sw || 4;
+  var cpv = calcCPV();
+  var tCh = Object.values(cpv).reduce(function(a,b) { return a+b; }, 0);
+  var tCA = VX.reduce(function(s,v) { return s + caEstime(v.id, d, w); }, 0);
+  var mg = tCA - tCh;
+  var pct = Math.min(100, Math.round(tCA / tCh * 100));
+  var avgJ = VX.reduce(function(s,v) { return s + S.tarifs[v.id].j; }, 0) / VX.length;
+  var jMin = Math.ceil(tCh / avgJ / VX.length);
+  var tAm = VX.reduce(function(s,v) { return s + getAmort(v); }, 0);
+
+  var trow = document.createElement('div');
+  trow.className = 'trow';
+  var chk = document.createElement('input');
+  chk.type = 'checkbox';
+  chk.checked = !!S.amort;
+  chk.onchange = function() { S.amort = chk.checked; ds(); showTab('db'); };
+  var lbl = document.createElement('span');
+  lbl.innerHTML = '<strong>Inclure l\'amortissement</strong> <span style="font-size:11px;color:#444;margin-left:6px">' + (S.amort ? '— provision renouvellement parc' : '— désactivé') + '</span>';
+  trow.appendChild(chk);
+  trow.appendChild(lbl);
+  c.appendChild(trow);
+
+  var g4 = document.createElement('div');
+  g4.className = 'g4';
+  g4.innerHTML = '<div class="m"><div class="ml">CA estimé / mois</div><div class="mv">' + fmt(tCA) + '</div><div class="ms">' + VX.length + ' véhicules</div></div>' +
+    '<div class="m"><div class="ml">Charges totales / mois</div><div class="mv">' + fmt(tCh) + '</div></div>' +
+    '<div class="m"><div class="ml">Marge mensuelle</div><div class="mv ' + (mg >= 0 ? 'grn' : 'red') + '">' + fmt(mg) + '</div><div class="ms">' + (mg >= 0 ? 'Rentable' : 'Déficitaire') + '</div></div>' +
+    '<div class="m"><div class="ml">Seuil de rentabilité</div><div class="mv">' + fmt(tCh) + '</div><div class="ms">CA minimum / mois</div></div>';
+  c.appendChild(g4);
+
+  var g2 = document.createElement('div');
+  g2.className = 'g2';
+
+  var card1 = document.createElement('div');
+  card1.className = 'card';
+  var detail = '<strong>Fixes/mois :</strong> ' + fmt(totalCF()) + '<br>' +
+    (S.amort ? '<strong>Amortissement/mois :</strong> ' + fmt(tAm) + '<br>' : '') +
+    (totalCV() > 0 ? '<strong>Variables cumulées :</strong> ' + fmt(totalCV()) + '<br>' : '') +
+    '<strong>Minimum à louer :</strong> ~' + jMin + ' jours/véhicule/mois';
+  card1.innerHTML = '<div class="st">Seuil de rentabilité</div>' +
+    '<div style="font-size:24px;font-weight:700;margin-bottom:4px">' + fmt(tCh) + ' / mois</div>' +
+    '<div style="font-size:12px;color:#666;margin-bottom:8px">Couverture : ' + pct + '%</div>' +
+    '<div class="sbar"><div class="sfill" style="width:' + pct + '%;background:' + (pct >= 100 ? '#4caf7d' : pct >= 70 ? '#f0a030' : '#f06060') + '"></div></div>' +
+    '<div class="dblock" style="margin-top:12px">' + detail + '</div>';
+  g2.appendChild(card1);
+
+  var card2 = document.createElement('div');
+  card2.className = 'card';
+  card2.innerHTML = '<div class="st">Simulation CA mensuel</div>';
+  var ir1 = document.createElement('div');
+  ir1.className = 'ir';
+  var lbl1 = document.createElement('label');
+  lbl1.textContent = 'Jours loués / véhicule / mois';
+  lbl1.style.minWidth = '190px';
+  var range1 = document.createElement('input');
+  range1.type = 'range'; range1.min = '0'; range1.max = '30'; range1.step = '1'; range1.value = d;
+  var lbl1v = document.createElement('span');
+  lbl1v.className = 'vl'; lbl1v.textContent = d + 'j';
+  range1.oninput = function() { S.sd = parseInt(range1.value); lbl1v.textContent = range1.value + 'j'; ds(); updateSim(simres, parseInt(range1.value), parseInt(range2.value)); };
+  ir1.appendChild(lbl1); ir1.appendChild(range1); ir1.appendChild(lbl1v);
+  var ir2 = document.createElement('div');
+  ir2.className = 'ir';
+  var lbl2 = document.createElement('label');
+  lbl2.textContent = 'Dont week-ends (2j chacun)';
+  lbl2.style.minWidth = '190px';
+  var range2 = document.createElement('input');
+  range2.type = 'range'; range2.min = '0'; range2.max = '8'; range2.step = '1'; range2.value = w;
+  var lbl2v = document.createElement('span');
+  lbl2v.className = 'vl'; lbl2v.textContent = w;
+  range2.oninput = function() { S.sw = parseInt(range2.value); lbl2v.textContent = range2.value; ds(); updateSim(simres, parseInt(range1.value), parseInt(range2.value)); };
+  ir2.appendChild(lbl2); ir2.appendChild(range2); ir2.appendChild(lbl2v);
+  var simres = document.createElement('div');
+  card2.appendChild(ir1); card2.appendChild(ir2); card2.appendChild(simres);
+  g2.appendChild(card2);
+  c.appendChild(g2);
+  updateSim(simres, d, w);
+
+  var card3 = document.createElement('div');
+  card3.className = 'card';
+  card3.innerHTML = '<div class="st">Rentabilité par véhicule</div>' +
+    '<div class="vr6 hdr"><span>Véhicule</span><span>CA/mois</span><span>Charges/mois</span><span>Marge</span><span>Taux</span><span>Statut</span></div>';
+  VX.forEach(function(v) {
+    var c2 = caEstime(v.id, d, w), ch = cpv[v.id], mg2 = c2 - ch;
+    var pr = c2 > 0 ? Math.round(mg2 / c2 * 100) : 0;
+    var row = document.createElement('div');
+    row.className = 'vr6';
+    row.innerHTML = '<span><strong>' + v.m + ' ' + v.mo + '</strong><br><span style="font-size:11px;color:#444">' + v.im + '</span></span>' +
+      '<span>' + fmt(c2) + '</span><span>' + fmt(ch) + '</span>' +
+      '<span class="' + (mg2 >= 0 ? 'grn' : 'red') + '" style="font-weight:700">' + fmt(mg2) + '</span>' +
+      '<span>' + pr + '%</span>' +
+      '<span><span class="bx ' + (mg2 >= 0 ? 'bok' : 'bdn') + '">' + (mg2 >= 0 ? 'Rentable' : 'Déficit') + '</span></span>';
+    card3.appendChild(row);
+  });
+  c.appendChild(card3);
+
+  // Carte rentabilisation cumulée par véhicule
+  var card4 = document.createElement('div');
+  card4.className = 'card';
+  card4.innerHTML = '<div class="st">Rentabilisation cumulée par véhicule <span style="font-size:11px;font-weight:400;text-transform:none;letter-spacing:0;color:#555">(historique + widget)</span></div>' +
+    '<div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 120px;gap:8px;padding:8px 0;font-size:11px;font-weight:600;color:#333;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #1e2130">' +
+    '<span>Véhicule</span><span>Achat</span><span>Rev. total</span><span>Chg. total</span><span>Solde net</span><span>Rentabilisé</span></div>';
+
+  VX.forEach(function(v) {
+    var h = (S.historique && S.historique[v.id]) ? S.historique[v.id] : {rev:0, chg:0};
+    // Revenus depuis widget
+    var revWidget = S.reservations.filter(function(r) { return r.vid === v.id && r.encaisse; })
+      .reduce(function(s,r) { return s + r.montant + r.opts; }, 0);
+    // Charges depuis widget (directes)
+    var cpvData = calcCPV();
+    var chgWidget = S.cv.filter(function(c2) { return c2.vid === v.id && c2.t === 'direct'; })
+      .reduce(function(s,c2) { return s + Number(c2.m); }, 0);
+
+    var revTotal = Number(h.rev) + revWidget;
+    var chgTotal = Number(h.chg) + chgWidget + v.ac; // achat inclus
+    var solde = revTotal - chgTotal;
+    var pctRenta = chgTotal > 0 ? Math.min(999, Math.round(revTotal / chgTotal * 100)) : 0;
+
+    var barColor = pctRenta >= 100 ? '#4caf7d' : pctRenta >= 60 ? '#f0a030' : '#f06060';
+    var row = document.createElement('div');
+    row.style.cssText = 'display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 120px;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid #1e2130';
+    row.innerHTML = '<span><strong>' + v.m + ' ' + v.mo + '</strong><br><span style="font-size:11px;color:#444">' + v.im + '</span></span>' +
+      '<span>' + fmt(v.ac) + '</span>' +
+      '<span class="grn" style="font-weight:600">' + fmt(revTotal) + '</span>' +
+      '<span style="color:#888">' + fmt(chgTotal) + '</span>' +
+      '<span class="' + (solde >= 0 ? 'grn' : 'red') + '" style="font-weight:700">' + fmt(solde) + '</span>' +
+      '<span><div style="font-size:13px;font-weight:700;color:' + barColor + ';margin-bottom:4px">' + pctRenta + '%</div>' +
+      '<div style="height:6px;background:#1e2130;border-radius:3px;overflow:hidden"><div style="height:100%;width:' + Math.min(100,pctRenta) + '%;background:' + barColor + ';border-radius:3px"></div></div></span>';
+    card4.appendChild(row);
+  });
+  c.appendChild(card4);
+}
+
+function updateSim(container, d, w) {
+  var cpv = calcCPV();
+  var tCh = Object.values(cpv).reduce(function(a,b) { return a+b; }, 0);
+  var tCA = VX.reduce(function(s,v) { return s + caEstime(v.id, d, w); }, 0);
+  var mg = tCA - tCh;
+  container.innerHTML = '<div class="g3" style="margin-top:10px">' +
+    '<div class="m"><div class="ml">CA total</div><div class="mv" style="font-size:18px">' + fmt(tCA) + '</div></div>' +
+    '<div class="m"><div class="ml">Charges</div><div class="mv" style="font-size:18px">' + fmt(tCh) + '</div></div>' +
+    '<div class="m"><div class="ml">Marge</div><div class="mv ' + (mg >= 0 ? 'grn' : 'red') + '" style="font-size:18px">' + fmt(mg) + '</div></div></div>';
+}
+
+function renderParc(c) {
+  var card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = '<div class="st">Flotte SADAK SASU</div><div class="vr6 hdr"><span>Véhicule</span><span>Immat</span><span>Année</span><span>Achat</span><span>Catégorie</span><span>Statut</span></div>';
+  VX.forEach(function(v) {
+    var age = 2026 - v.an;
+    var bc = age <= 5 ? 'bok' : age <= 10 ? 'bin' : 'bwn';
+    var st = age <= 5 ? 'Récent' : age <= 10 ? 'Bon état' : 'Ancienneté';
+    var row = document.createElement('div');
+    row.className = 'vr6';
+    row.innerHTML = '<span><strong>' + v.m + ' ' + v.mo + '</strong></span><span>' + v.im + '</span><span>' + v.an + '</span><span>' + fmt(v.ac) + '</span><span><span class="bx bin">' + v.cat + '</span></span><span><span class="bx ' + bc + '">' + st + '</span></span>';
+    card.appendChild(row);
+  });
+  c.appendChild(card);
+
+  var card2 = document.createElement('div');
+  card2.className = 'card';
+  card2.innerHTML = '<div class="st">Enregistrer une charge véhicule</div>';
+
+  function addIr(lbl, inp) {
+    var d2 = document.createElement('div');
+    d2.className = 'ir';
+    var l = document.createElement('label');
+    l.textContent = lbl;
+    l.style.minWidth = '190px';
+    d2.appendChild(l);
+    d2.appendChild(inp);
+    card2.appendChild(d2);
+  }
+
+  var sv = document.createElement('select');
+  sv.className = 'inp';
+  sv.innerHTML = VX.map(function(v) { return '<option value="' + v.id + '">' + v.m + ' ' + v.mo + ' (' + v.im + ')</option>'; }).join('');
+  addIr('Véhicule', sv);
+
+  var stp = document.createElement('select');
+  stp.className = 'inp';
+  stp.innerHTML = '<option value="direct">Charge directe (ce véhicule)</option><option value="indirect">Charge indirecte (tous)</option>';
+  addIr('Type', stp);
+
+  var sdesc = document.createElement('input');
+  sdesc.className = 'inp';
+  sdesc.type = 'text';
+  sdesc.placeholder = 'Ex: vidange, pneus...';
+  sdesc.style.flex = '1';
+  addIr('Description', sdesc);
+
+  var samt = document.createElement('input');
+  samt.className = 'inp inp-sm';
+  samt.type = 'number';
+  samt.placeholder = '0';
+  samt.min = '0';
+  addIr('Montant (€)', samt);
+
+  var btn = document.createElement('button');
+  btn.className = 'btn';
+  btn.textContent = 'Enregistrer';
+  btn.onclick = function() {
+    var desc = sdesc.value.trim(), m = parseFloat(samt.value);
+    if (!desc || !m || m <= 0) { alert('Remplis description et montant.'); return; }
+    S.cv.push({id:'cv'+Date.now(), vid:sv.value, t:stp.value, desc:desc, m:m});
+    sdesc.value = ''; samt.value = '';
+    saveState();
+    showTab('parc');
+  };
+  card2.appendChild(btn);
+  c.appendChild(card2);
+}
+
+function makeCFRow(cf) {
+  var row = document.createElement('div');
+  row.className = 'crow';
+  var i1 = document.createElement('input');
+  i1.className = 'inp'; i1.type = 'text'; i1.value = cf.lb; i1.style.flex = '2';
+  i1.oninput = function() { cf.lb = i1.value; ds(); };
+  var i2 = document.createElement('input');
+  i2.className = 'inp'; i2.type = 'number'; i2.value = cf.an; i2.style.width = '100px';
+  var mn = document.createElement('span');
+  mn.style.cssText = 'flex:1;font-weight:600';
+  mn.textContent = fmt(cf.an / 12);
+  i2.oninput = function() { cf.an = parseFloat(i2.value) || 0; mn.textContent = fmt(cf.an / 12); ds(); };
+  var btn = document.createElement('button');
+  btn.className = 'dl'; btn.textContent = '✕ Suppr.';
+  btn.onclick = function() {
+    if (!confirm('Supprimer "' + cf.lb + '" ?')) return;
+    var i = S.cf.indexOf(cf);
+    if (i > -1) { S.cf.splice(i, 1); saveState(); showTab('chg'); }
+  };
+  row.appendChild(i1); row.appendChild(i2); row.appendChild(mn); row.appendChild(btn);
+  return row;
+}
+
+function makeCVRow(cv) {
+  var v = VX.find(function(x) { return x.id === cv.vid; });
+  var row = document.createElement('div');
+  row.className = 'crow';
+  var s1 = document.createElement('span'); s1.style.flex = '2';
+  s1.innerHTML = cv.desc + (cv.fromE ? '<span class="bx bin" style="margin-left:6px;font-size:10px">entretien</span>' : '');
+  var s2 = document.createElement('span'); s2.style.flex = '1';
+  s2.textContent = v ? v.m + ' ' + v.mo : '—';
+  var s3 = document.createElement('span'); s3.style.cssText = 'flex:1;font-weight:600';
+  s3.textContent = fmt(cv.m);
+  var btn = document.createElement('button');
+  btn.className = 'dl'; btn.textContent = '✕ Suppr.';
+  btn.onclick = function() {
+    if (!confirm('Supprimer ?')) return;
+    var i = S.cv.indexOf(cv);
+    if (i > -1) { S.cv.splice(i, 1); saveState(); showTab('chg'); }
+  };
+  row.appendChild(s1); row.appendChild(s2); row.appendChild(s3); row.appendChild(btn);
+  return row;
+}
+
+function renderChg(c) {
+  var card = document.createElement('div');
+  card.className = 'card';
+  var hdr = document.createElement('div');
+  hdr.innerHTML = '<div class="st">Charges fixes société</div><div class="crow hdr" style="font-size:11px;font-weight:600;color:#333;text-transform:uppercase;letter-spacing:.06em"><span style="flex:2">Libellé</span><span style="width:100px">Annuel (€)</span><span style="flex:1">Mensuel (€)</span><span></span></div>';
+  card.appendChild(hdr);
+  S.cf.forEach(function(x) { card.appendChild(makeCFRow(x)); });
+  var ab = document.createElement('button');
+  ab.className = 'ab'; ab.textContent = '+ Ajouter une charge fixe';
+  ab.onclick = function() { S.cf.push({id:'cf'+Date.now(), lb:'Nouvelle charge', an:0}); saveState(); showTab('chg'); };
+  card.appendChild(ab);
+  c.appendChild(card);
+
+  var card2 = document.createElement('div');
+  card2.className = 'card';
+  if (!S.cv.length) {
+    card2.innerHTML = '<div class="st">Charges variables</div><div style="padding:12px;font-size:12px;color:#444">Aucune charge variable.</div>';
+  } else {
+    card2.innerHTML = '<div class="st">Charges variables</div><div class="crow hdr" style="font-size:11px;font-weight:600;color:#333;text-transform:uppercase;letter-spacing:.06em"><span style="flex:2">Description</span><span style="flex:1">Véhicule</span><span style="flex:1">Montant</span><span></span></div>';
+    S.cv.forEach(function(x) { card2.appendChild(makeCVRow(x)); });
+  }
+  c.appendChild(card2);
+
+  var an = S.cf.reduce(function(s,x) { return s + Number(x.an); }, 0);
+  var kpi = document.createElement('div');
+  kpi.className = 'g3';
+  kpi.innerHTML = '<div class="m"><div class="ml">Charges fixes annuelles</div><div class="mv">' + fmt(an) + '</div></div>' +
+    '<div class="m"><div class="ml">Charges fixes mensuelles</div><div class="mv">' + fmt(an/12) + '</div></div>' +
+    '<div class="m"><div class="ml">Charges variables cumulées</div><div class="mv">' + fmt(totalCV()) + '</div></div>';
+  c.appendChild(kpi);
+}
+
+function renderTarifs(c) {
+  var card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = '<div class="st">Grille tarifaire</div><div class="tg4 hdr"><span>Véhicule</span><span>Journée (€)</span><span>Week-end (€)</span><span>Semaine (€)</span></div>';
+  VX.forEach(function(v) {
+    var t = S.tarifs[v.id];
+    var row = document.createElement('div');
+    row.className = 'tg4';
+    var lbl = document.createElement('span');
+    lbl.innerHTML = '<strong>' + v.m + ' ' + v.mo + '</strong> <span class="bx bin" style="margin-left:4px">' + v.cat + '</span>';
+    function mkInp(field, val) {
+      var i = document.createElement('input');
+      i.className = 'inp'; i.type = 'number'; i.value = val; i.min = '1'; i.style.width = '85px';
+      i.oninput = function() { S.tarifs[v.id][field] = parseFloat(i.value) || 0; ds(); };
+      return i;
+    }
+    row.appendChild(lbl);
+    row.appendChild(mkInp('j', t.j));
+    row.appendChild(mkInp('w', t.w));
+    row.appendChild(mkInp('s', t.s));
+    card.appendChild(row);
+  });
+  var note = document.createElement('div');
+  note.style.cssText = 'margin-top:12px;font-size:12px;color:#444';
+  note.innerHTML = 'Km inclus : <strong style="color:#666">100 km/jour</strong> — Supplément : <strong style="color:#666">0,25€/km</strong>';
+  card.appendChild(note);
+  c.appendChild(card);
+
+  var card2 = document.createElement('div');
+  card2.className = 'card';
+  card2.innerHTML = '<div class="st">Options</div><div class="or3 hdr"><span>Option</span><span>Tarif (€)</span><span>Actif</span></div>';
+  S.opts.forEach(function(o, i) {
+    var row = document.createElement('div');
+    row.className = 'or3';
+    var lbl = document.createElement('span'); lbl.textContent = o.lb;
+    var inp = document.createElement('input');
+    inp.className = 'inp'; inp.type = 'number'; inp.value = o.p; inp.step = '0.25'; inp.style.width = '85px';
+    inp.oninput = function() { S.opts[i].p = parseFloat(inp.value) || 0; ds(); };
+    var chk = document.createElement('input');
+    chk.type = 'checkbox'; chk.checked = o.on;
+    chk.onchange = function() { S.opts[i].on = chk.checked; ds(); };
+    row.appendChild(lbl); row.appendChild(inp); row.appendChild(chk);
+    card2.appendChild(row);
+  });
+  c.appendChild(card2);
+
+  var card3 = document.createElement('div');
+  card3.className = 'card';
+  card3.innerHTML = '<div class="st">Caution & franchise</div>';
+  function addIr2(lbl, inp, note) {
+    var d2 = document.createElement('div');
+    d2.className = 'ir';
+    var l = document.createElement('label'); l.textContent = lbl; l.style.minWidth = '190px';
+    d2.appendChild(l); d2.appendChild(inp);
+    if (note) { var sp = document.createElement('span'); sp.style.cssText = 'font-size:12px;color:#444'; sp.textContent = note; d2.appendChild(sp); }
+    card3.appendChild(d2);
+  }
+  var ic = document.createElement('input');
+  ic.className = 'inp inp-sm'; ic.type = 'number'; ic.value = S.caution; ic.min = '0';
+  ic.oninput = function() { S.caution = parseInt(ic.value) || 800; ds(); };
+  addIr2('Caution (€)', ic);
+  var ifr = document.createElement('input');
+  ifr.className = 'inp inp-sm'; ifr.type = 'number'; ifr.value = S.franchise || ''; ifr.placeholder = 'À définir';
+  ifr.oninput = function() { S.franchise = parseInt(ifr.value) || 0; ds(); };
+  addIr2('Franchise locataire (€)', ifr, '= franchise assurance');
+  c.appendChild(card3);
+}
+
+function renderEntretien(c) {
+  var fcard = document.createElement('div');
+  fcard.className = 'card';
+  fcard.innerHTML = '<div class="st">Ajouter une intervention</div>';
+
+  var fg = document.createElement('div');
+  fg.className = 'fg';
+  var evid = document.createElement('select');
+  evid.className = 'inp';
+  evid.innerHTML = '<option value="">Véhicule...</option>' + VX.map(function(v) { return '<option value="' + v.id + '">' + v.m + ' ' + v.mo + ' (' + v.im + ')</option>'; }).join('');
+  var etype = document.createElement('input');
+  etype.className = 'inp'; etype.type = 'text'; etype.placeholder = 'Type (vidange, pneus, CT...)';
+  var ecout = document.createElement('input');
+  ecout.className = 'inp'; ecout.type = 'number'; ecout.placeholder = 'Coût (€)'; ecout.min = '0';
+  var edate = document.createElement('input');
+  edate.className = 'inp'; edate.type = 'date'; edate.value = new Date().toISOString().slice(0,10);
+  fg.appendChild(evid); fg.appendChild(etype); fg.appendChild(ecout); fg.appendChild(edate);
+  fcard.appendChild(fg);
+
+  var enote = document.createElement('input');
+  enote.className = 'inp'; enote.type = 'text'; enote.placeholder = 'Note optionnelle (km, détail...)'; enote.style.cssText = 'width:100%;margin-bottom:10px';
+  fcard.appendChild(enote);
+
+  var chkrow = document.createElement('div');
+  chkrow.className = 'chkrow';
+  var chk = document.createElement('input');
+  chk.type = 'checkbox'; chk.checked = true;
+  var clbl = document.createElement('span');
+  clbl.innerHTML = '<strong>Ajouter aussi comme charge directe</strong> dans Charges (si coût > 0)';
+  chkrow.appendChild(chk); chkrow.appendChild(clbl);
+  fcard.appendChild(chkrow);
+
+  var btn = document.createElement('button');
+  btn.className = 'btn'; btn.textContent = "Enregistrer l'intervention";
+  btn.onclick = function() {
+    var vid = evid.value, type = etype.value.trim(), cout = parseFloat(ecout.value) || 0, date = edate.value, note = enote.value.trim();
+    if (!vid || !type || !date) { alert('Véhicule, type et date obligatoires.'); return; }
+    var eid = 'e' + Date.now();
+    S.entretien.push({id:eid, vid:vid, type:type, cout:cout, date:date, note:note});
+    S.entretien.sort(function(a,b) { return new Date(b.date) - new Date(a.date); });
+    if (chk.checked && cout > 0) {
+      var vx = VX.find(function(x) { return x.id === vid; });
+      S.cv.push({id:'cv'+Date.now(), vid:vid, t:'direct', desc:(vx ? vx.m + ' ' + vx.mo + ' — ' : '') + type + (note ? ' (' + note + ')' : ''), m:cout, fromE:true, eid:eid});
+    }
+    etype.value = ''; ecout.value = ''; enote.value = ''; edate.value = new Date().toISOString().slice(0,10);
+    saveState();
+    if (chk.checked && cout > 0) {
+      var msg = document.createElement('div');
+      msg.style.cssText = 'position:fixed;bottom:20px;right:20px;background:#1a3a2a;color:#4caf7d;padding:10px 16px;border-radius:8px;font-size:13px;z-index:999;border:1px solid #4caf7d';
+      msg.textContent = '✓ Intervention + charge ajoutée (' + fmt(cout) + ')';
+      document.body.appendChild(msg);
+      setTimeout(function() { msg.parentNode && msg.parentNode.removeChild(msg); }, 3000);
+    }
+    showTab('entretien');
+  };
+  fcard.appendChild(btn);
+  c.appendChild(fcard);
+
+  var hcard = document.createElement('div');
+  hcard.className = 'card';
+  hcard.innerHTML = '<div class="st">Historique des interventions</div>';
+
+  var fbar = document.createElement('div');
+  fbar.className = 'fbar';
+  var fv = document.createElement('select');
+  fv.className = 'inp';
+  fv.innerHTML = '<option value="">Tous les véhicules</option>' + VX.map(function(v) { return '<option value="' + v.id + '">' + v.m + ' ' + v.mo + '</option>'; }).join('');
+  var ft = document.createElement('input');
+  ft.className = 'inp'; ft.type = 'text'; ft.placeholder = 'Filtrer par type...'; ft.style.flex = '1';
+  fbar.appendChild(fv); fbar.appendChild(ft);
+  hcard.appendChild(fbar);
+
+  var tbl = document.createElement('div');
+  hcard.appendChild(tbl);
+  c.appendChild(hcard);
+
+  function refreshE() {
+    var fvv = fv.value, ftt = ft.value.toLowerCase();
+    var filtered = S.entretien.filter(function(e) {
+      return (!fvv || e.vid === fvv) && (!ftt || e.type.toLowerCase().indexOf(ftt) >= 0);
+    });
+    tbl.innerHTML = '';
+    if (!filtered.length) {
+      tbl.innerHTML = '<div style="padding:12px;font-size:12px;color:#444">Aucune intervention.</div>';
+      return;
+    }
+    var hdr = document.createElement('div');
+    hdr.className = 'erow ehdr';
+    hdr.innerHTML = '<span>Véhicule</span><span>Type</span><span>Date</span><span>Coût</span><span>Charge</span><span></span>';
+    tbl.appendChild(hdr);
+    filtered.forEach(function(e) {
+      var v = VX.find(function(x) { return x.id === e.vid; });
+      var days = daysSince(e.date);
+      var linked = S.cv.find(function(cv) { return cv.eid === e.id; });
+      var row = document.createElement('div');
+      row.className = 'erow';
+      var s1 = document.createElement('span');
+      s1.innerHTML = '<strong>' + (v ? v.m + ' ' + v.mo : '?') + '</strong><br><span style="font-size:11px;color:#444">' + (v ? v.im : '') + '</span>';
+      var s2 = document.createElement('span');
+      s2.innerHTML = e.type + (e.note ? '<br><span style="font-size:11px;color:#444">' + e.note + '</span>' : '');
+      var s3 = document.createElement('span');
+      s3.innerHTML = fmtd(e.date) + '<br>' + ageBadge(days);
+      var s4 = document.createElement('span');
+      s4.style.fontWeight = '600';
+      s4.textContent = e.cout > 0 ? fmt(e.cout) : '—';
+      var s5 = document.createElement('span');
+      s5.innerHTML = linked ? '<span class="bx bin" style="font-size:10px">Ajoutée</span>' : '<span style="font-size:11px;color:#333">—</span>';
+      var dbtn = document.createElement('button');
+      dbtn.className = 'dl'; dbtn.textContent = '✕';
+      dbtn.onclick = function() {
+        if (!confirm('Supprimer ?')) return;
+        var i = S.entretien.indexOf(e);
+        if (i > -1) S.entretien.splice(i, 1);
+        if (linked) { var ci = S.cv.indexOf(linked); if (ci > -1) S.cv.splice(ci, 1); }
+        saveState();
+        refreshE();
+      };
+      row.appendChild(s1); row.appendChild(s2); row.appendChild(s3); row.appendChild(s4); row.appendChild(s5); row.appendChild(dbtn);
+      tbl.appendChild(row);
+    });
+  }
+
+  fv.onchange = refreshE;
+  ft.oninput = refreshE;
+  refreshE();
+
+  var sumTitle = document.createElement('div');
+  sumTitle.className = 'st'; sumTitle.style.marginTop = '16px';
+  sumTitle.textContent = 'Dernière intervention par type / véhicule';
+  c.appendChild(sumTitle);
+
+  VX.forEach(function(v) {
+    var evs = S.entretien.filter(function(e) { return e.vid === v.id; });
+    if (!evs.length) return;
+    var byType = {};
+    evs.forEach(function(e) {
+      if (!byType[e.type] || new Date(e.date) > new Date(byType[e.type].date)) byType[e.type] = e;
+    });
+    var types = Object.keys(byType);
+    var totalCout = evs.reduce(function(s,e) { return s + Number(e.cout || 0); }, 0);
+    var vcard = document.createElement('div');
+    vcard.className = 'vcard';
+    var head = document.createElement('div');
+    head.className = 'vch';
+    head.innerHTML = '<div><strong>' + v.m + ' ' + v.mo + '</strong> <span style="font-size:11px;color:#444">' + v.im + '</span><br><span style="font-size:11px;color:#444">' + types.length + ' type(s) — total : ' + fmt(totalCout) + '</span></div><span style="color:#444">▾</span>';
+    var body = document.createElement('div');
+    body.className = 'vcb';
+    body.innerHTML = types.map(function(t) {
+      var e = byType[t], days = daysSince(e.date);
+      return '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #1e2130;font-size:13px"><span style="font-weight:600">' + t + '</span><span style="display:flex;align-items:center;gap:8px"><span style="color:#666">' + fmtd(e.date) + '</span>' + ageBadge(days) + (e.cout ? '<span style="font-weight:600">' + fmt(e.cout) + '</span>' : '') + '</span></div>';
+    }).join('');
+    head.onclick = function() { body.classList.toggle('open'); };
+    vcard.appendChild(head); vcard.appendChild(body);
+    c.appendChild(vcard);
+  });
+}
+
+function renderConc(c) {
+  var card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = '<div class="st">Analyse concurrentielle — Nancy</div>';
+  var row = document.createElement('div');
+  row.style.cssText = 'display:flex;gap:8px;margin-bottom:14px';
+  var inp = document.createElement('input');
+  inp.className = 'inp'; inp.type = 'text'; inp.value = 'citadine'; inp.placeholder = 'Catégorie...'; inp.style.flex = '1';
+  var btn = document.createElement('button');
+  btn.className = 'btn btn-blue'; btn.textContent = 'Analyser le marché →';
+  var cres = document.createElement('div');
+  var preco = document.createElement('div');
+  preco.className = 'card'; preco.style.display = 'none';
+  preco.innerHTML = '<div class="st">Recommandation de pricing</div>';
+  var pcont = document.createElement('div');
+  preco.appendChild(pcont);
+  btn.onclick = function() { doSearch(inp.value || 'citadine', cres, preco, pcont); };
+  row.appendChild(inp); row.appendChild(btn);
+  card.appendChild(row); card.appendChild(cres);
+  c.appendChild(card);
+  c.appendChild(preco);
+}
+
+function doSearch(cat, cres, preco, pcont) {
+  cres.innerHTML = '<div style="padding:16px;display:flex;align-items:center;gap:10px"><div class="spin"></div><span style="font-size:13px;color:#666">Analyse marché Nancy...</span></div>';
+  preco.style.display = 'none';
+  fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      tools: [{type: 'web_search_20250305', name: 'web_search'}],
+      messages: [{role: 'user', content: 'Tu es analyste pricing pour une société de location véhicules low-cost à Nancy (France). Recherche les tarifs actuels des loueurs de véhicule catégorie "' + cat + '" à Nancy : Europcar, Hertz, Avis, Budget, Enterprise, Sixt, agences locales. Pour chaque concurrent trouvé donne nom, tarif journée, tarif week-end, tarif semaine. Réponds UNIQUEMENT en JSON valide sans markdown : {"concurrents":[{"nom":"Europcar","journee":60,"weekend":120,"semaine":350}],"analyse":"texte","prix_moyen_journee":55,"prix_moyen_we":110,"positionnement_recommande":"texte"}'}]
+    })
+  }).then(function(r) { return r.json(); }).then(function(data) {
+    var txt = (data.content || []).filter(function(b) { return b.type === 'text'; }).map(function(b) { return b.text; }).join('');
+    var p;
+    try { p = JSON.parse(txt.replace(/```json|```/g, '').trim()); } catch(e) { p = null; }
+    if (p && p.concurrents && p.concurrents.length) {
+      var myJ = S.tarifs['v1'].j;
+      var rows = p.concurrents.map(function(cc) {
+        var diff = myJ - (cc.journee || myJ);
+        var bc = diff > 10 ? 'bwn' : diff < -10 ? 'bok' : 'bin';
+        var lb = diff > 10 ? 'Vous < marché' : diff < -10 ? 'Vous > marché' : 'Aligné';
+        return '<div class="c5"><span><strong>' + cc.nom + '</strong></span><span>' + (cc.journee ? fmt(cc.journee) : '—') + '</span><span>' + (cc.weekend ? fmt(cc.weekend) : '—') + '</span><span>' + (cc.semaine ? fmt(cc.semaine) : '—') + '</span><span><span class="bx ' + bc + '">' + lb + '</span></span></div>';
+      }).join('');
+      cres.innerHTML = '<div class="c5 hdr"><span>Concurrent</span><span>Journée</span><span>Week-end</span><span>Semaine</span><span>Vs vous</span></div>' + rows + '<div class="dblock" style="margin-top:10px">' + (p.analyse || '') + '</div>';
+      preco.style.display = 'block';
+      var avgJ = p.prix_moyen_journee || myJ;
+      pcont.innerHTML = '<div class="g3"><div class="m"><div class="ml">Marché / journée</div><div class="mv">' + fmt(avgJ) + '</div><div class="ms">Vous : ' + fmt(myJ) + '</div></div><div class="m"><div class="ml">Marché / week-end</div><div class="mv">' + (p.prix_moyen_we ? fmt(p.prix_moyen_we) : '—') + '</div><div class="ms">Vous : ' + fmt(S.tarifs['v1'].w) + '</div></div><div class="m"><div class="ml">Positionnement</div><div class="mv" style="font-size:14px">' + (myJ < avgJ ? 'Sous le marché' : 'Dans/au-dessus') + '</div></div></div><div class="dblock">' + (p.positionnement_recommande || '') + '</div>';
+    } else {
+      cres.innerHTML = '<div class="dblock">' + (txt || 'Aucun résultat.') + '</div>';
+    }
+  }).catch(function() {
+    cres.innerHTML = '<div class="dblock" style="color:#f06060">Erreur de connexion.</div>';
+  });
+}
+
+loadState();
+initNav();
+showTab('db');
+
+// ===== HISTORIQUE AVANT WIDGET =====
+
+function renderHisto(c) {
+  var card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = '<div class="st">Données historiques avant le widget</div>' +
+    '<div style="font-size:13px;color:#666;margin-bottom:16px">Saisis ici le total des revenus encaissés et des charges engagées par véhicule depuis que tu le possèdes, avant l\'utilisation de ce fichier. Ces données entrent dans le calcul de rentabilisation dans le Dashboard.</div>' +
+    '<div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;padding:8px 0;font-size:11px;font-weight:600;color:#333;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #1e2130"><span>Véhicule</span><span>Revenus totaux (€)</span><span>Charges totales (€)</span></div>';
+
+  VX.forEach(function(v) {
+    if (!S.historique) S.historique = {};
+    if (!S.historique[v.id]) S.historique[v.id] = {rev:0, chg:0};
+    var h = S.historique[v.id];
+
+    var row = document.createElement('div');
+    row.style.cssText = 'display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid #1e2130';
+
+    var lbl = document.createElement('span');
+    lbl.innerHTML = '<strong>' + v.m + ' ' + v.mo + '</strong><br><span style="font-size:11px;color:#444">' + v.im + ' — Achat : ' + fmt(v.ac) + '</span>';
+
+    var iRev = document.createElement('input');
+    iRev.className = 'inp'; iRev.type = 'number'; iRev.min = '0'; iRev.value = h.rev || '';
+    iRev.placeholder = '0';
+    iRev.style.width = '100%';
+    iRev.oninput = function() { S.historique[v.id].rev = parseFloat(iRev.value) || 0; ds(); };
+
+    var iChg = document.createElement('input');
+    iChg.className = 'inp'; iChg.type = 'number'; iChg.min = '0'; iChg.value = h.chg || '';
+    iChg.placeholder = '0';
+    iChg.style.width = '100%';
+    iChg.oninput = function() { S.historique[v.id].chg = parseFloat(iChg.value) || 0; ds(); };
+
+    row.appendChild(lbl); row.appendChild(iRev); row.appendChild(iChg);
+    card.appendChild(row);
+  });
+
+  // Résumé
+  var note = document.createElement('div');
+  note.className = 'dblock';
+  note.style.marginTop = '14px';
+  note.innerHTML = '<strong>Comment remplir :</strong><br>' +
+    '• <strong>Revenus totaux</strong> : tout ce que tu as encaissé sur ce véhicule depuis le premier jour (locations, etc.)<br>' +
+    '• <strong>Charges totales</strong> : tout ce que tu as dépensé sur ce véhicule (entretien, réparations, CT, assurance au prorata...) — <em>ne pas inclure le prix d\'achat, il est déjà dans le calcul</em><br>' +
+    '• Les données du widget (locations et charges saisies ici) s\'ajoutent automatiquement par-dessus';
+  card.appendChild(note);
+  c.appendChild(card);
+}
+
+// ===== LOCATIONS REELLES =====
+
+function renderResa(c) {
+  // Sélecteur de mois
+  var now = new Date();
+  var curYear = now.getFullYear();
+  var curMonth = now.getMonth() + 1;
+
+  var topbar = document.createElement('div');
+  topbar.style.cssText = 'display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap';
+
+  var selMonth = document.createElement('select');
+  selMonth.className = 'inp';
+  var months = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  for (var y = curYear; y >= curYear - 2; y--) {
+    for (var mo = 12; mo >= 1; mo--) {
+      if (y === curYear && mo > curMonth) continue;
+      var opt = document.createElement('option');
+      opt.value = y + '-' + (mo < 10 ? '0' + mo : mo);
+      opt.textContent = months[mo-1] + ' ' + y;
+      if (y === curYear && mo === curMonth) opt.selected = true;
+      selMonth.appendChild(opt);
+    }
+  }
+
+  var selVeh = document.createElement('select');
+  selVeh.className = 'inp';
+  selVeh.innerHTML = '<option value="">Tous les véhicules</option>' + VX.map(function(v) { return '<option value="' + v.id + '">' + v.m + ' ' + v.mo + '</option>'; }).join('');
+
+  topbar.appendChild(document.createTextNode('Mois : '));
+  topbar.appendChild(selMonth);
+  topbar.appendChild(document.createTextNode('Véhicule : '));
+  topbar.appendChild(selVeh);
+  c.appendChild(topbar);
+
+  // Zone KPIs réels
+  var kpiZone = document.createElement('div');
+  kpiZone.id = 'resa-kpis';
+  c.appendChild(kpiZone);
+
+  // Zone tableau par véhicule
+  var vehZone = document.createElement('div');
+  vehZone.id = 'resa-veh';
+  c.appendChild(vehZone);
+
+  // Formulaire ajout location
+  var fcard = document.createElement('div');
+  fcard.className = 'card';
+  fcard.innerHTML = '<div class="st">Ajouter une location</div>';
+
+  var fg = document.createElement('div');
+  fg.style.cssText = 'display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr;gap:8px;margin-bottom:8px';
+
+  var rvid = document.createElement('select'); rvid.className = 'inp';
+  rvid.innerHTML = '<option value="">Véhicule...</option>' + VX.map(function(v) { return '<option value="' + v.id + '">' + v.m + ' ' + v.mo + ' (' + v.im + ')</option>'; }).join('');
+
+  var rdebut = document.createElement('input'); rdebut.className = 'inp'; rdebut.type = 'date'; rdebut.placeholder = 'Début';
+  var rfin = document.createElement('input'); rfin.className = 'inp'; rfin.type = 'date'; rfin.placeholder = 'Fin';
+  var rjours = document.createElement('input'); rjours.className = 'inp'; rjours.type = 'number'; rjours.placeholder = 'Nb jours'; rjours.min = '1';
+  var rmontant = document.createElement('input'); rmontant.className = 'inp'; rmontant.type = 'number'; rmontant.placeholder = 'Montant (€)'; rmontant.min = '0';
+  var ropts = document.createElement('input'); ropts.className = 'inp'; ropts.type = 'number'; ropts.placeholder = 'Options (€)'; ropts.min = '0';
+
+  // Auto-calcul jours depuis dates
+  function calcJours() {
+    if (rdebut.value && rfin.value) {
+      var diff = Math.round((new Date(rfin.value) - new Date(rdebut.value)) / 86400000);
+      if (diff > 0) rjours.value = diff;
+    }
+  }
+  rdebut.oninput = calcJours;
+  rfin.oninput = calcJours;
+
+  fg.appendChild(rvid); fg.appendChild(rdebut); fg.appendChild(rfin); fg.appendChild(rjours); fg.appendChild(rmontant); fg.appendChild(ropts);
+  fcard.appendChild(fg);
+
+  var chkrow = document.createElement('div');
+  chkrow.className = 'chkrow';
+  var rchk = document.createElement('input'); rchk.type = 'checkbox'; rchk.checked = true;
+  var rclbl = document.createElement('span'); rclbl.innerHTML = '<strong>Encaissé</strong>';
+  chkrow.appendChild(rchk); chkrow.appendChild(rclbl);
+  fcard.appendChild(chkrow);
+
+  var rbtn = document.createElement('button');
+  rbtn.className = 'btn'; rbtn.textContent = 'Enregistrer la location';
+  rbtn.onclick = function() {
+    var vid = rvid.value, debut = rdebut.value, fin = rfin.value;
+    var jours = parseInt(rjours.value) || 0;
+    var montant = parseFloat(rmontant.value) || 0;
+    var opts = parseFloat(ropts.value) || 0;
+    if (!vid || !debut || jours <= 0 || montant <= 0) { alert('Véhicule, date début, nb jours et montant sont obligatoires.'); return; }
+    S.reservations.push({
+      id: 'r' + Date.now(),
+      vid: vid,
+      debut: debut,
+      fin: fin || '',
+      jours: jours,
+      montant: montant,
+      opts: opts,
+      encaisse: rchk.checked
+    });
+    S.reservations.sort(function(a,b) { return new Date(b.debut) - new Date(a.debut); });
+    rvid.value = ''; rdebut.value = ''; rfin.value = ''; rjours.value = ''; rmontant.value = ''; ropts.value = '';
+    saveState();
+    refreshResa();
+  };
+  fcard.appendChild(rbtn);
+  c.appendChild(fcard);
+
+  // Tableau des locations
+  var hcard = document.createElement('div');
+  hcard.className = 'card';
+  hcard.innerHTML = '<div class="st">Historique des locations</div>';
+  var rtbl = document.createElement('div');
+  hcard.appendChild(rtbl);
+  c.appendChild(hcard);
+
+  function refreshResa() {
+    var period = selMonth.value;
+    var fveh = selVeh.value;
+    var filtered = S.reservations.filter(function(r) {
+      var inPeriod = r.debut && r.debut.slice(0,7) === period;
+      var inVeh = !fveh || r.vid === fveh;
+      return inPeriod && inVeh;
+    });
+
+    // KPIs réels
+    var cpv = calcCPV();
+    var totalCh = Object.values(cpv).reduce(function(a,b) { return a+b; }, 0);
+    var caReel = filtered.reduce(function(s,r) { return s + (r.encaisse ? r.montant + r.opts : 0); }, 0);
+    var caAttendu = filtered.reduce(function(s,r) { return s + r.montant + r.opts; }, 0);
+    var joursTotal = filtered.reduce(function(s,r) { return s + r.jours; }, 0);
+    var nbLocs = filtered.length;
+    var margeReelle = caReel - totalCh;
+
+    var kpis = document.getElementById('resa-kpis');
+    if (kpis) {
+      kpis.innerHTML = '<div class="g4" style="margin-bottom:14px">' +
+        '<div class="m"><div class="ml">CA encaissé</div><div class="mv grn">' + fmt(caReel) + '</div><div class="ms">' + nbLocs + ' location(s)</div></div>' +
+        '<div class="m"><div class="ml">CA total (incl. non encaissé)</div><div class="mv">' + fmt(caAttendu) + '</div></div>' +
+        '<div class="m"><div class="ml">Jours loués (total)</div><div class="mv">' + joursTotal + 'j</div><div class="ms">' + VX.length + ' véhicules</div></div>' +
+        '<div class="m"><div class="ml">Marge réelle estimée</div><div class="mv ' + (margeReelle >= 0 ? 'grn' : 'red') + '">' + fmt(margeReelle) + '</div><div class="ms">CA enc. — charges</div></div>' +
+        '</div>';
+
+      // Comparatif réel vs théorique par véhicule
+      var vehZoneEl = document.getElementById('resa-veh');
+      if (vehZoneEl) {
+        var vehHtml = '<div class="card"><div class="st">Réel vs Théorique par véhicule</div>' +
+          '<div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:8px;padding:8px 0;font-size:11px;font-weight:600;color:#333;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #1e2130">' +
+          '<span>Véhicule</span><span>Jours loués</span><span>CA réel</span><span>CA théorique</span><span>Écart</span></div>';
+
+        VX.forEach(function(v) {
+          if (fveh && fveh !== v.id) return;
+          var vResas = filtered.filter(function(r) { return r.vid === v.id; });
+          var joursV = vResas.reduce(function(s,r) { return s + r.jours; }, 0);
+          var caReelV = vResas.reduce(function(s,r) { return s + (r.encaisse ? r.montant + r.opts : 0); }, 0);
+          var caTheoV = caEstime(v.id, S.sd || 8, S.sw || 4);
+          var ecart = caReelV - caTheoV;
+          vehHtml += '<div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #1e2130;font-size:13px">' +
+            '<span><strong>' + v.m + ' ' + v.mo + '</strong><br><span style="font-size:11px;color:#444">' + v.im + '</span></span>' +
+            '<span>' + joursV + 'j</span>' +
+            '<span class="grn" style="font-weight:600">' + fmt(caReelV) + '</span>' +
+            '<span style="color:#666">' + fmt(caTheoV) + '</span>' +
+            '<span class="' + (ecart >= 0 ? 'grn' : 'red') + '" style="font-weight:600">' + (ecart >= 0 ? '+' : '') + fmt(ecart) + '</span>' +
+            '</div>';
+        });
+        vehHtml += '</div>';
+        vehZoneEl.innerHTML = vehHtml;
+      }
+    }
+
+    // Tableau historique
+    rtbl.innerHTML = '';
+    if (!filtered.length) {
+      rtbl.innerHTML = '<div style="padding:12px;font-size:12px;color:#444">Aucune location sur cette période.</div>';
+      return;
+    }
+    var hdr = document.createElement('div');
+    hdr.style.cssText = 'display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr 44px;gap:8px;padding:8px 0;font-size:11px;font-weight:600;color:#333;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #1e2130';
+    hdr.innerHTML = '<span>Véhicule</span><span>Début</span><span>Jours</span><span>Montant</span><span>Options</span><span>Statut</span><span></span>';
+    rtbl.appendChild(hdr);
+
+    filtered.forEach(function(r) {
+      var v = VX.find(function(x) { return x.id === r.vid; });
+      var row = document.createElement('div');
+      row.style.cssText = 'display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr 44px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #1e2130;font-size:13px';
+
+      var s1 = document.createElement('span');
+      s1.innerHTML = '<strong>' + (v ? v.m + ' ' + v.mo : '?') + '</strong>' + (v ? '<br><span style="font-size:11px;color:#444">' + v.im + '</span>' : '');
+      var s2 = document.createElement('span'); s2.textContent = r.debut ? fmtd(r.debut) : '—';
+      var s3 = document.createElement('span'); s3.textContent = r.jours + 'j';
+      var s4 = document.createElement('span'); s4.style.fontWeight = '600'; s4.textContent = fmt(r.montant);
+      var s5 = document.createElement('span'); s5.textContent = r.opts > 0 ? fmt(r.opts) : '—';
+
+      var s6 = document.createElement('span');
+      var statbtn = document.createElement('button');
+      statbtn.style.cssText = 'font-size:11px;font-family:inherit;padding:2px 8px;cursor:pointer;border-radius:5px;border:none;font-weight:600';
+      statbtn.style.background = r.encaisse ? '#1a3a2a' : '#3a2a10';
+      statbtn.style.color = r.encaisse ? '#4caf7d' : '#f0a030';
+      statbtn.textContent = r.encaisse ? '✓ Encaissé' : '⏳ En attente';
+      statbtn.onclick = function() {
+        r.encaisse = !r.encaisse;
+        saveState();
+        refreshResa();
+      };
+      s6.appendChild(statbtn);
+
+      var dbtn = document.createElement('button');
+      dbtn.className = 'dl'; dbtn.textContent = '✕';
+      dbtn.onclick = function() {
+        if (!confirm('Supprimer cette location ?')) return;
+        var i = S.reservations.indexOf(r);
+        if (i > -1) { S.reservations.splice(i, 1); saveState(); refreshResa(); }
+      };
+
+      row.appendChild(s1); row.appendChild(s2); row.appendChild(s3); row.appendChild(s4); row.appendChild(s5); row.appendChild(s6); row.appendChild(dbtn);
+      rtbl.appendChild(row);
+    });
+  }
+
+  selMonth.onchange = refreshResa;
+  selVeh.onchange = refreshResa;
+  refreshResa();
+}
+</script>
+</body>
+</html>
